@@ -1,0 +1,38 @@
+# Dependencies
+node_modules/
+
+# Sensitive files — NEVER commit to public repo
+.env
+.env.local
+.env.*.local
+functions/.env
+functions/.env.*
+**/service-account-key.json
+**/serviceAccountKey.json
+**/firebase-service-account.json
+
+# Firebase
+.firebase/
+firebase-debug.log
+firebase-debug.*.log
+
+# Build output
+dist/
+build/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Logs
+*.log
+npm-debug.log*
+
+# Coverage
+coverage/

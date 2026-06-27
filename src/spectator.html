@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Umpire — Live Score</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body class="spectator-body">
+  <div id="spectator-app">
+    <!-- Header -->
+    <header id="spectator-header">
+      <div class="header-left">
+        <span id="spec-match-code" class="match-code"></span>
+        <span class="spectator-badge">SPECTATOR</span>
+      </div>
+      <div class="header-right">
+        <span id="spec-match-status" class="match-status"></span>
+      </div>
+    </header>
+
+    <!-- Scoreboard -->
+    <div class="scoreboard">
+      <div class="innings-label">
+        <span id="spec-innings-text">TEAM 1 INNINGS</span>
+      </div>
+      <div class="score-main">
+        <span id="spec-total-runs">0</span>
+        <span class="score-separator">/</span>
+        <span id="spec-total-wickets">0</span>
+      </div>
+      <div class="overs-info">
+        <span>OVERS: <strong id="spec-overs-display">0.0</strong> / <span id="spec-total-overs">8</span></span>
+        <span>TARGET WICKETS: <strong id="spec-target-wickets">6</strong></span>
+      </div>
+      <div id="spec-free-hit-badge" class="badge hidden">FREE HIT ACTIVE</div>
+    </div>
+
+    <!-- Current Over -->
+    <div class="current-over">
+      <div class="over-label">CURRENT OVER</div>
+      <div id="spec-current-over-balls" class="over-balls"></div>
+    </div>
+
+    <!-- Current Umpire -->
+    <div class="umpire-info">
+      <span>Umpire: <strong id="spec-umpire-name">—</strong></span>
+    </div>
+
+    <!-- Audit Log -->
+    <div class="audit-section">
+      <button id="spec-audit-toggle" class="btn btn-collapse">AUDIT LOG ▸</button>
+      <div id="spec-audit-panel" class="audit-panel hidden">
+        <div id="spec-audit-log-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="/js/spectator.js"></script>
+</body>
+</html>

@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <title>Umpire — Cricket Scorer</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- Header -->
+    <header id="match-header">
+      <div class="header-left">
+        <span id="match-code" class="match-code"></span>
+        <span id="umpire-status" class="umpire-status locked">LOCKED</span>
+      </div>
+      <div class="header-right">
+        <span id="match-status" class="match-status">SETUP</span>
+      </div>
+    </header>
+
+    <!-- Setup Screen -->
+    <section id="setup-screen" class="screen active">
+      <h1>Umpire</h1>
+      <p class="subtitle">Casual Cricket Scorer</p>
+
+      <div class="setup-form">
+        <div class="form-group">
+          <label for="room-code-input">Room Code</label>
+          <input type="text" id="room-code-input" placeholder="e.g. CRX-7A9" maxlength="10" />
+        </div>
+        <div class="form-group">
+          <label for="umpire-pin-input">Umpire PIN (4 digits)</label>
+          <input type="password" id="umpire-pin-input" placeholder="••••" maxlength="4" pattern="\d{4}" inputmode="numeric" />
+        </div>
+        <div class="form-group">
+          <label for="umpire-name-input">Your Name</label>
+          <input type="text" id="umpire-name-input" placeholder="e.g. Rahul" maxlength="20" />
+        </div>
+
+        <button id="create-match-btn" class="btn btn-primary">Create Match</button>
+
+        <div class="divider">OR</div>
+
+        <div class="form-group">
+          <label for="join-code-input">Join with Room Code</label>
+          <input type="text" id="join-code-input" placeholder="e.g. CRX-7A9" maxlength="10" />
+        </div>
+        <button id="join-match-btn" class="btn btn-secondary">Join Match</button>
+      </div>
+    </section>
+
+    <!-- PIN Unlock Screen -->
+    <section id="pin-screen" class="screen">
+      <h2>Unlock Umpire Access</h2>
+      <p>Enter the 4-digit PIN to start scoring</p>
+      <div class="pin-input-group">
+        <input type="password" id="unlock-pin-input" maxlength="4" pattern="\d{4}" inputmode="numeric" placeholder="••••" />
+        <button id="unlock-btn" class="btn btn-primary">Unlock</button>
+      </div>
+    </section>
+
+    <!-- Scoring Screen -->
+    <section id="scoring-screen" class="screen">
+      <!-- Scoreboard -->
+      <div class="scoreboard">
+        <div class="innings-label">
+          <span id="innings-text">TEAM 1 INNINGS</span>
+        </div>
+        <div class="score-main">
+          <span id="total-runs">0</span>
+          <span class="score-separator">/</span>
+          <span id="total-wickets">0</span>
+        </div>
+        <div class="overs-info">
+          <span>OVERS: <strong id="overs-display">0.0</strong> / <span id="total-overs">8</span></span>
+          <span>TARGET WICKETS: <strong id="target-wickets">6</strong></span>
+        </div>
+        <div id="free-hit-badge" class="badge hidden">FREE HIT ACTIVE</div>
+      </div>
+
+      <!-- Current Over -->
+      <div class="current-over">
+        <div class="over-label">CURRENT OVER</div>
+        <div id="current-over-balls" class="over-balls"></div>
+      </div>
+
+      <!-- Umpire Controls -->
+      <div id="umpire-controls" class="umpire-controls hidden">
+        <div class="controls-label">UMPIRE CONTROLS</div>
+        <div class="controls-grid">
+          <button class="btn btn-run" data-runs="0">+0</button>
+          <button class="btn btn-run" data-runs="1">+1</button>
+          <button class="btn btn-run" data-runs="2">+2</button>
+          <button class="btn btn-run" data-runs="3">+3</button>
+          <button class="btn btn-run" data-runs="4">+4</button>
+          <button class="btn btn-run" data-runs="6">+6</button>
+          <button class="btn btn-wicket" id="wicket-btn">WICKET</button>
+          <button class="btn btn-extra" id="wide-btn">WIDE</button>
+          <button class="btn btn-extra" id="height-nb-btn">H-NB</button>
+          <button class="btn btn-extra" id="leg-nb-btn">L-NB</button>
+          <button class="btn btn-undo" id="undo-btn" disabled>UNDO LAST</button>
+        </div>
+      </div>
+
+      <!-- Handoff Request Button (for non-umpires) -->
+      <div id="handoff-request-area" class="handoff-area hidden">
+        <button id="request-umpire-btn" class="btn btn-secondary">Request Umpire Access</button>
+      </div>
+
+      <!-- Settings (collapsible) -->
+      <div class="settings-section">
+        <button id="settings-toggle" class="btn btn-collapse">IMPORTANT SETTINGS ▸</button>
+        <div id="settings-panel" class="settings-panel hidden">
+          <div class="settings-group">
+            <label>Edit Overs</label>
+            <input type="number" id="edit-overs" min="1" max="50" />
+            <button id="apply-overs-btn" class="btn btn-small">Apply</button>
+          </div>
+          <div class="settings-group">
+            <label>Edit Target Wickets</label>
+            <input type="number" id="edit-wickets" min="1" max="20" />
+            <button id="apply-wickets-btn" class="btn btn-small">Apply</button>
+          </div>
+
+          <!-- Handoff Management (umpire only) -->
+          <div id="handoff-management" class="hidden">
+            <div class="settings-group">
+              <label>Pending Requests</label>
+              <div id="pending-requests"></div>
+            </div>
+            <div class="settings-group">
+              <label>Blocked Devices</label>
+              <div id="blocked-devices-list"></div>
+            </div>
+          </div>
+
+          <button id="start-second-innings-btn" class="btn btn-danger">Start Second Innings</button>
+          <button id="undo-innings-btn" class="btn btn-danger">Undo Innings Transition</button>
+          <button id="suspend-match-btn" class="btn btn-warning">Suspend Match</button>
+        </div>
+      </div>
+
+      <!-- Audit Log (visible to ALL) -->
+      <div class="audit-section">
+        <button id="audit-toggle" class="btn btn-collapse">LIVE AUDIT LOG ▸</button>
+        <div id="audit-panel" class="audit-panel hidden">
+          <div id="audit-log-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Wicket Modal -->
+    <div id="wicket-modal" class="modal hidden">
+      <div class="modal-content">
+        <h3>Wicket!</h3>
+        <p>Were additional runs scored on this play?</p>
+        <div class="modal-buttons">
+          <button class="btn btn-run" data-wicket-runs="0">0 runs</button>
+          <button class="btn btn-run" data-wicket-runs="1">1 run</button>
+          <button class="btn btn-run" data-wicket-runs="2">2 runs</button>
+          <button class="btn btn-run" data-wicket-runs="3">3 runs</button>
+        </div>
+        <button id="cancel-wicket-btn" class="btn btn-secondary">Cancel</button>
+      </div>
+    </div>
+
+    <!-- Confirm Modal (double confirmation for dangerous actions) -->
+    <div id="confirm-modal" class="modal hidden">
+      <div class="modal-content">
+        <h3 id="confirm-title">Are you sure?</h3>
+        <p id="confirm-message">This action cannot be easily undone.</p>
+        <p class="confirm-warning">Tap again to confirm.</p>
+        <div class="modal-buttons">
+          <button id="confirm-yes-btn" class="btn btn-danger">Confirm</button>
+          <button id="confirm-no-btn" class="btn btn-secondary">Cancel</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>
